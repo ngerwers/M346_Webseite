@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt</title>
+    <link rel="icon" type="image/x-icon" href="../bilder/Favicon.png">  
+    <link rel="stylesheet" type="text/css" href="../css/home.css">  
+    <link rel="stylesheet" type="text/css" href="../css/projekt.css">  
+    <script src="../javascript/kontakt.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav id="header_navigation">
+            <div class="Pic">
+                <a href="../index.html"><img src="../bilder/Favicon.png" alt="Logo"></a>  
+            </div>
+            <h1 class="header_title">Skiing</h1>
+            <div class="burger" id="burger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <ul>
+                <li><a href="../pages/über_uns.html">Über Uns</a></li>  
+                <li><a href="../pages/impressum.html">Impressum</a></li>  
+                <li><a href="../pages/galerie.html">Bild Galerie</a></li>  
+                <li><a href="../pages/kontakt.html" class="active">Kontakt</a></li>  
+                <li>
+                    <a href="../index.html">Kategorie</a>  
+                    <ul>
+                        <li><a href="../index.html">freeride</a></li>  
+                        <li><a href="../pages/on_piste.html">on piste</a></li>  
+                        <li><a href="../pages/touren_ski.html">touren-ski</a></li>  
+                        <li><a href="../pages/all_mountain.html">all mountain</a></li>  
+                        <li><a href="../pages/race.html">race</a></li>  
+                        <li><a href="../pages/slalom.html">slalom</a></li>  
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>        
+        <section>
+        <h1>Kontakt & Adresse</h1>
+
+
+            <!-- Kontaktdaten -->
+            <section>
+                    <p><strong>Firmenname:</strong> Edelweiss Ski Consulting GmbH</p>
+                    <p><strong>Adresse:</strong> Oberriedstrasse 66, 3775 Lenk, Schweiz</p>
+                    <p><strong>Vertreten durch:</strong>Simon Gerwer</p>
+                    <p><strong>E-Mail:</strong> <a href="mailto:info@edelweissski.ch">info@edelweissski.ch</a></p>
+                    <p><strong>Telefon:</strong> +41 000 00 00</p>
+            </section>
+
+            <!-- Google Maps -->
+            <section class="kontakt_map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d150.1645731178309!2d7.467816444055557!3d46.429698550001255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478efcd5a381a5f1%3A0x731db0835d73caa!2sOberriedstrasse%2066%2C%203775%20Lenk!5e1!3m2!1sen!2sch!4v1761830444081!5m2!1sen!2sch" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </section>
+
+            <!-- Glas-Kontaktformular -->
+            <section class="kontakt_form_section">
+                <h2>Kontaktformular</h2>
+                <div class="valid-status">
+                    <div class="status-row" id="status-name">
+                        <span class="symbol invalid">&#10006;</span>
+                        <span class="symbol valid">&#10004;</span>
+                        <span class="status-text">Gib gültigen Namen ein</span>
+                    </div>
+                    <div class="status-row" id="status-email">
+                        <span class="symbol invalid">&#10006;</span>
+                        <span class="symbol valid">&#10004;</span>
+                        <span class="status-text">Gib gültige E-Mail ein</span>
+                    </div>
+                    <div class="status-row" id="status-msg">
+                        <span class="symbol invalid">&#10006;</span>
+                        <span class="symbol valid">&#10004;</span>
+                        <span class="status-text">Gib Nachricht ein</span>
+                    </div>
+                </div>
+
+
+
+                <form id="kontaktForm" novalidate>
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Max Muster">
+
+                    <label for="email">E-Mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="max@muster.ch">
+
+                    <label for="nachricht">Nachricht *</label>
+                    <textarea id="nachricht" name="nachricht" rows="5" required placeholder="Deine Nachricht..."></textarea>
+
+                    <button type="submit" id="abschicken">Abschicken</button>
+                </form>
+            </section>
+
+            <!-- Popup -->
+            <div id="popup" class="popup">
+                <div class="popup-content">
+                    <h2>Vielen Dank!</h2>
+                    <p>Deine Nachricht wurde erfolgreich gesendet.</p>
+                    <button id="popupClose">Schliessen</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer_container">
+            <div class="footer_left">
+                <img src="../bilder/Favicon.png" alt="Logo" width="60" height="60">
+            </div>
+
+            <div class="footer_center">
+                <p>Made with ❤️ by Edelweiss Ski Empfehlungen</p>
+            </div>
+
+            <div class="footer_right">
+                <a href="../pages/impressum.html">Impressum</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

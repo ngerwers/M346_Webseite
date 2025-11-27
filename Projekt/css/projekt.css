@@ -1,0 +1,643 @@
+/* -------------------- GLOBAL -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("../bilder/hintergrund.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    padding-top: 20px;
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+}
+
+/* -------------------- NAVIGATION -------------------- */
+nav {
+    background-color: aqua;
+    margin: 10px 20px;
+    padding: 6px 18px; /* dünnerer Header */
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+nav .Pic {
+    display: flex;
+    align-items: center;
+}
+
+nav .Pic img {
+    width: 55px;
+    height: 55px;
+}
+
+/* eleganter geschwungener Titel */
+.header_title {
+    font-family: 'Parisienne', cursive;
+    color: black;
+    font-weight: 400;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+    margin-left: 15px;
+    margin-right: auto;
+    white-space: nowrap;
+    transform: translateY(1px);
+}
+
+/* Menü */
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    position: relative;
+    margin-right: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    padding: 6px;
+    display: block;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: darkblue;
+}
+
+nav ul li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: aqua;
+    border-radius: 5px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    z-index: 999;
+}
+
+nav ul li:hover ul {
+    display: block;
+}
+
+nav ul li ul li {
+    width: 150px;
+}
+
+/* -------------------- BURGER -------------------- */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger div {
+    height: 3px;
+    background-color: black;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.burger.open div:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.burger.open div:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.open div:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* -------------------- HAUPTBEREICH -------------------- */
+section {
+    margin: 40px auto;
+    text-align: center;
+    max-width: 95%;
+}
+
+h1, h2, h3, h4 {
+    text-transform: lowercase;
+}
+
+/* -------------------- GALERIE -------------------- */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.galerie img {
+    width: 100%;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galerie img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* -------------------- OVERLAY -------------------- */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.overlay .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1001;
+    transition: color 0.3s ease;
+}
+
+.overlay .close:hover {
+    color: #ccc;
+}
+
+/* -------------------- BILD + PFEILE -------------------- */
+.bild_pfeil {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.bild_pfeil img {
+    max-width: 400px;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.bild_pfeil img:hover {
+    transform: scale(1.05);
+}
+
+.arrow_button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 2px solid #080808;
+    border-radius: 50%;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #080808;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.arrow_button:hover {
+    transform: translateY(-50%) scale(1.2);
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.arrow_button.left { left: 20px; }
+.arrow_button.right { right: 20px; }
+
+/* -------------------- MARKE & DISZIPLIN -------------------- */
+.marke_disziplin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 80%;
+    margin: 20px auto;
+    text-align: left;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+    background-color: aqua;
+    color: black;
+    margin: 10px 20px;
+    border-radius: 20px;
+    height: 70px; /* etwas schmaler */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.footer_container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.footer_left, .footer_right {
+    width: 20%;
+}
+
+.footer_left a, .footer_right a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.footer_center {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer_center img {
+    margin-bottom: 4px;
+    height: 50px;
+    width: 50px;
+}
+
+.footer_center p {
+    font-size: 14px;
+    color: #222;
+    margin: 0;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media screen and (max-width: 900px) {
+    .burger { display: flex; }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+        background-color: aqua;
+        border-radius: 10px;
+        padding: 10px 0;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    nav ul li ul {
+        display: flex !important;
+        flex-direction: column;
+        position: relative;
+        top: 0;
+        left: 0;
+        background-color: transparent;
+        border-radius: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    nav ul li ul li {
+        width: 100%;
+        margin: 0;
+    }
+
+    .header_title {
+        display: none;
+    }
+}
+
+/* -------------------- KONTAKT -------------------- */
+.kontakt_section {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.kontakt_section h1 {
+    text-align: center;
+    font-family: 'Parisienne', cursive;
+    font-size: 3rem;
+    color: #004a77;
+    margin-bottom: 20px;
+}
+
+.kontakt_section label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.kontakt_section input,
+.kontakt_section textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.kontakt_section button {
+    display: block;
+    margin: 25px auto 0 auto;
+    padding: 12px 25px;
+    background-color: #00c3c3;
+    color: black;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.kontakt_section button:hover {
+    background-color: #009999;
+    color: white;
+}
+
+/* -------------------- POPUP -------------------- */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.popup-content h2 {
+    color: #004a77;
+    margin-bottom: 10px;
+}
+
+.popup-content button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #00c3c3;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.popup-content button:hover {
+    background-color: #008f8f;
+    color: white;
+}
+
+.kontakt_form_section {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.kontakt_form_section h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #004a77;
+}
+
+.kontakt_form_section label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #000;
+}
+
+.kontakt_form_section input,
+.kontakt_form_section textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.kontakt_form_section button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #004a77;
+    color: white;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.kontakt_form_section button:hover {
+    background-color: #0066aa;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+}
+
+#popupClose {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #004a77;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.kontakt_info {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: left;
+}
+
+.kontakt_info h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #004a77;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.kontakt_info p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* Map */
+.kontakt_map {
+    max-width: 900px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Glas-Kontaktformular bleibt wie vorher */
+/* -------------------- GLASS-TEXTBOX FÜR ARTIKEL -------------------- */
+.article_glass, main article, main section article {
+    background: rgba(255, 255, 255, 0.15); /* halbtransparent */
+    backdrop-filter: blur(10px); /* Weichzeichner */
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 900px;
+    color: #000;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Titel in der Box */
+.article_glass h1,
+.article_glass h2,
+.article_glass h3,
+main article h1,
+main article h2,
+main article h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #004a77;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Paragraphen in der Box */
+.article_glass p,
+main article p {
+    margin: 10px 0;
+}
+
+/* -------------------- LIVE VALIDIERUNG -------------------- */
+.valid-status {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+/* Live-Validierungszeilen */
+.status-row {
+    display: flex;
+    align-items: center; /* Symbole vertikal mittig */
+    gap: 8px; /* Abstand zwischen Symbol und Text */
+    font-size: 1rem;
+}
+
+.status-row .symbol {
+    width: 20px;       /* feste Breite für alle Symbole */
+    display: inline-block;
+    text-align: center; /* Kreuz/Häkchen zentriert in der Box */
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.status-row .status-text {
+    flex: 1;           /* Text nimmt den restlichen Platz ein */
+    text-align: left;  /* Linksbündig direkt neben Symbol */
+    font-weight: bold;
+}
+
+
+.status-row .symbol.invalid {
+    color: red;
+    opacity: 1;          /* Start immer sichtbar */
+}
+
+.status-row .symbol.valid {
+    color: green;
+    opacity: 0;          /* Start unsichtbar */
+}
+
+
+

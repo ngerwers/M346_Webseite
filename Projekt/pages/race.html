@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../javascript/buttons.js"></script>
+    <title>SKI Kategorien - Race</title>
+    <link rel="icon" type="image/x-icon" href="../bilder/Favicon.png">  
+    <link rel="stylesheet" type="text/css" href="../css/home.css">  
+    <link rel="stylesheet" type="text/css" href="../css/projekt.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav id="header_navigation">
+            <div class="Pic">
+                <a href="../index.html"><img src="../bilder/Favicon.png" alt="Logo"></a>  
+            </div>
+            <h1 class="header_title">Skiing</h1>
+            <div class="burger" id="burger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <ul>
+                <li><a href="../pages/über_uns.html">Über Uns</a></li>  
+                <li><a href="../pages/impressum.html">Impressum</a></li>  
+                <li><a href="../pages/galerie.html">Bild Galerie</a></li>  
+                <li><a href="../pages/kontakt.html" class="active">Kontakt</a></li>  
+                <li>
+                    <a href="../index.html">Kategorie</a>  
+                    <ul>
+                        <li><a href="../index.html">freeride</a></li>  
+                        <li><a href="../pages/on_piste.html">on piste</a></li>  
+                        <li><a href="../pages/touren_ski.html">touren-ski</a></li>  
+                        <li><a href="../pages/all_mountain.html">all mountain</a></li>  
+                        <li><a href="../pages/race.html">race</a></li>  
+                        <li><a href="../pages/slalom.html">slalom</a></li>  
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>race</h1>
+            <div class="bild_pfeil">
+                <button class="arrow_button left" onclick="left_race()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <img src="../bilder/race.png" alt="Race Ski">
+
+                <button class="arrow_button right" onclick="right_race()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section>
+            <h2>der race ski</h2>
+            <article>
+                <p>Race-Ski sind für Skifahrer konzipiert, die maximale Geschwindigkeit und Präzision auf der Piste suchen. Mit einer steifen Bauweise und einer engen Taillierung bieten sie optimale Kontrolle und Stabilität bei hohen Geschwindigkeiten und in engen Kurven. Diese Skier sind ideal für Wettkämpfe und ambitionierte Fahrer, die ihre Technik perfektionieren und auf der Piste das Beste aus sich herausholen möchten. Perfekt für alle, die den Adrenalinkick im Rennsport lieben!</p>
+            </article>
+
+            <div class="marke_disziplin">
+                <h2>marken</h2>
+                <h2>disziplin</h2>
+                <ul>
+                    <li>stöckli</li>
+                    <li>head</li>
+                    <li>völkl</li>
+                </ul>
+                <ul>
+                    <li>super g</li>
+                    <li>abfahrt</li>
+                    <li>riesen slalom</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="footer_container">
+        <div class="footer_left">
+            <img src="../bilder/Favicon.png" alt="Logo" width="60" height="60">
+        </div>
+
+        <div class="footer_center">
+            <p>Made with ❤️ by Edelweiss Ski Empfehlungen</p>
+        </div>
+
+        <div class="footer_right">
+            <a href="../pages/impressum.html">Impressum</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+
+</html>

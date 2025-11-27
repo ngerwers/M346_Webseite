@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../javascript/buttons.js"></script>
+    <title>SKI Kategorien - On Piste</title>
+    <link rel="icon" type="image/x-icon" href="../bilder/Favicon.png">  
+    <link rel="stylesheet" type="text/css" href="../css/home.css">  
+    <link rel="stylesheet" type="text/css" href="../css/projekt.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav id="header_navigation">
+            <div class="Pic">
+                <a href="../index.html"><img src="../bilder/Favicon.png" alt="Logo"></a>  
+            </div>
+            <h1 class="header_title">Skiing</h1>
+            <div class="burger" id="burger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <ul>
+                <li><a href="../pages/über_uns.html">Über Uns</a></li>  
+                <li><a href="../pages/impressum.html">Impressum</a></li>  
+                <li><a href="../pages/galerie.html">Bild Galerie</a></li>  
+                <li><a href="../pages/kontakt.html" class="active">Kontakt</a></li>  
+                <li>
+                    <a href="../index.html">Kategorie</a>  
+                    <ul>
+                        <li><a href="../index.html">freeride</a></li>  
+                        <li><a href="../pages/on_piste.html">on piste</a></li>  
+                        <li><a href="../pages/touren_ski.html">touren-ski</a></li>  
+                        <li><a href="../pages/all_mountain.html">all mountain</a></li>  
+                        <li><a href="../pages/race.html">race</a></li>  
+                        <li><a href="../pages/slalom.html">slalom</a></li>  
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>on piste</h1>
+            <div class="bild_pfeil">
+                <button class="arrow_button left" onclick="left_on_piste()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <img src="../bilder/on_piste.png" alt="On Piste Ski">
+
+                <button class="arrow_button right" onclick="right_on_piste()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section>
+            <h2>der normale pisten ski</h2>
+            <article>
+                <p>On-Piste-Ski sind speziell für das Fahren auf präparierten Pisten entwickelt. Sie zeichnen sich durch eine schmalere Taillierung und eine steifere Bauweise aus, die hervorragende Kontrolle und Wendigkeit in Kurven bieten. Diese Skier ermöglichen präzises und schnelles Carven auf glatten Hängen – perfekt für alle, die Geschwindigkeit und Technik lieben.</p>
+            </article>
+
+            <div class="marke_disziplin">
+                <h2>marken</h2>
+                <h2>disziplin</h2>
+                <ul>
+                    <li>head</li>
+                    <li>atomic</li>
+                    <li>stöckli</li>
+                </ul>
+                <ul>
+                    <li>keine</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <div class="footer_container">
+        <div class="footer_left">
+            <img src="../bilder/Favicon.png" alt="Logo" width="60" height="60">
+        </div>
+
+        <div class="footer_center">
+            <p>Made with ❤️ by Edelweiss Ski Empfehlungen</p>
+        </div>
+
+        <div class="footer_right">
+            <a href="../pages/impressum.html">Impressum</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+
+</html>
